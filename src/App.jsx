@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
+import TaskFilters from "./components/TaskFilters.jsx";
 import TaskForm from "./components/TaskForm.jsx";
+import TaskIndicators from "./components/TaskIndicators.jsx";
 import TaskCard from "./components/TaskCard.jsx";
 
 // Sem persistência, a lista volta a estes dados iniciais ao recarregar a página.
@@ -32,9 +34,19 @@ const initialTasks = [
   },
 ];
 
+const priorityOrder = { Alta: 0, Média: 1, Baixa: 2 };
+
+function getTaskNumber(task) {
+  return Number(task.id.split("-")[1]);
+}
+
 function App() {
   const [tasks, setTasks] = useState(initialTasks);
   const [activeTaskForm, setActiveTaskForm] = useState(null);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [priorityFilter, setPriorityFilter] = useState("all");
+  const [sortOrder, setSortOrder] = useState("newest");
   const nextTaskNumber = useRef(
     initialTasks.reduce((highestNumber, task) => {
       const taskNumber = Number(task.id.split("-")[1]);
@@ -127,6 +139,58 @@ function App() {
     activeTaskForm?.mode === "edit"
       ? tasks.find((task) => task.id === activeTaskForm.taskId)
       : undefined;
+  const taskCounts = tasks.reduce(
+    (counts, task) => ({
+      total: counts.total + 1,
+      pending: counts.pending + Number(task.status === "Pendente"),
+      inProgress: counts.inProgress + Number(task.status === "Em andamento"),
+      completed: counts.completed + Number(task.status === "Concluída"),
+    }),
+    { total: 0, pending: 0, inProgress: 0, completed: 0 },
+  );
+  const normalizedSearch = search.trim().toLocaleLowerCase("pt-BR");
+  const filteredTasks = tasks.filter((task) => {
+    const matchesSearch =
+      !normalizedSearch ||
+      `${task.id} ${task.title}`
+        .toLocaleLowerCase("pt-BR")
+        .includes(normalizedSearch);
+    const matchesStatus =
+      statusFilter === "all" || task.status === statusFilter;
+    const matchesPriority =
+      priorityFilter === "all" || task.priority === priorityFilter;
+
+    return matchesSearch && matchesStatus && matchesPriority;
+  });
+  // A ordenação trabalha em uma cópia, sem mutar o estado original.
+  const visibleTasks = [...filteredTasks].sort((first, second) => {
+    if (sortOrder === "priority") {
+      return (
+        priorityOrder[first.priority] - priorityOrder[second.priority] ||
+        first.title.localeCompare(second.title, "pt-BR")
+      );
+    }
+
+    if (sortOrder === "title") {
+      return first.title.localeCompare(second.title, "pt-BR");
+    }
+
+    const creationOrder = getTaskNumber(first) - getTaskNumber(second);
+    return sortOrder === "oldest" ? creationOrder : -creationOrder;
+  });
+  const hasActiveFilters = Boolean(
+    normalizedSearch ||
+      statusFilter !== "all" ||
+      priorityFilter !== "all" ||
+      sortOrder !== "newest",
+  );
+
+  function handleClearFilters() {
+    setSearch("");
+    setStatusFilter("all");
+    setPriorityFilter("all");
+    setSortOrder("newest");
+  }
 
   return (
     <main className="app-shell">
@@ -162,6 +226,23 @@ function App() {
           </div>
         </div>
 
+        <TaskIndicators counts={taskCounts} />
+
+        <TaskFilters
+          search={search}
+          status={statusFilter}
+          priority={priorityFilter}
+          sortOrder={sortOrder}
+          resultCount={visibleTasks.length}
+          totalCount={tasks.length}
+          hasActiveFilters={hasActiveFilters}
+          onSearchChange={setSearch}
+          onStatusChange={setStatusFilter}
+          onPriorityChange={setPriorityFilter}
+          onSortChange={setSortOrder}
+          onClear={handleClearFilters}
+        />
+
         {activeTaskForm &&
           (activeTaskForm.mode === "create" || taskBeingEdited) && (
             <TaskForm
@@ -174,10 +255,14 @@ function App() {
 
         {tasks.length === 0 ? (
           <p className="empty-state">Nenhuma tarefa cadastrada.</p>
+        ) : visibleTasks.length === 0 ? (
+          <p className="empty-state">
+            Nenhuma tarefa corresponde à pesquisa e aos filtros.
+          </p>
         ) : (
           <div className="task-list">
             {/* O ID mantém cada cartão associado à tarefa correta durante a renderização. */}
-            {tasks.map((task) => (
+            {visibleTasks.map((task) => (
               <TaskCard
                 key={task.id}
                 task={task}

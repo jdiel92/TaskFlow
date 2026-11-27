@@ -31,6 +31,8 @@ src/
     BrandIcon.jsx
     Footer.jsx
     Header.jsx
+    TaskFilters.jsx
+    TaskIndicators.jsx
     TaskCard.jsx
     TaskForm.jsx
   main.jsx      # Inicialização do React
@@ -45,5 +47,7 @@ vite.config.js  # Configuração do Vite
 - Editar tarefas, alterar o status, concluir ou reabrir.
 - Excluir tarefas após confirmação.
 - Atualizar a lista e o contador em tempo real.
+- Pesquisar por título ou ID, combinar filtros e ordenar resultados.
+- Acompanhar indicadores de tarefas por status.
 
 As tarefas permanecem apenas em memória e voltam aos dados iniciais ao recarregar a página. A persistência no LocalStorage será implementada em uma etapa futura.

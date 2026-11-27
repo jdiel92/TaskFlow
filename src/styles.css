@@ -300,6 +300,114 @@ select:focus-visible {
   text-align: center;
 }
 
+.task-indicators {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.indicator-card {
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #e9eaf1;
+  border-left: 3px solid #6157e8;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgb(34 39 74 / 3%);
+}
+
+.indicator-card p {
+  margin: 0 0 8px;
+  color: #777b8e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.indicator-card strong {
+  color: #292c40;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.indicator-card--pending {
+  border-left-color: #a76b13;
+}
+
+.indicator-card--in-progress {
+  border-left-color: #6157e8;
+}
+
+.indicator-card--completed {
+  border-left-color: #43835e;
+}
+
+.task-filters {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.5fr) repeat(3, minmax(120px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e9eaf1;
+  border-radius: 12px;
+}
+
+.filter-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.filter-field label {
+  color: #55596e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  color: #292c40;
+  background: #fff;
+  border: 1px solid #dfe1ea;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.clear-filters-button {
+  min-height: 38px;
+  padding: 8px 10px;
+  color: #6157e8;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.clear-filters-button:hover:not(:disabled) {
+  background: #f3f2ff;
+}
+
+.clear-filters-button:disabled {
+  color: #a3a5b3;
+  cursor: not-allowed;
+}
+
+.results-count {
+  margin: 12px 2px 16px;
+  color: #777b8e;
+  font-size: 12px;
+}
+
 .task-card {
   display: flex;
   align-items: flex-start;
@@ -555,6 +663,18 @@ select:focus-visible {
     justify-content: space-between;
   }
 
+  .task-indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clear-filters-button {
+    justify-self: start;
+  }
+
   .task-form-panel {
     padding: 19px;
   }
@@ -591,5 +711,19 @@ select:focus-visible {
   .task-status-select {
     flex: 1;
     min-width: 0;
+  }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+  .task-indicators {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-field--search {
+    grid-column: 1 / -1;
   }
 }
