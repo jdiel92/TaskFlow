@@ -1,0 +1,286 @@
+:root {
+  font-family: "Segoe UI", sans-serif;
+  color: #202336;
+  background: #f6f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 48px, 960px);
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 82px;
+  border-bottom: 1px solid #e8eaf1;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #202336;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: #fff;
+  background: #6157e8;
+  border-radius: 11px;
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.brand-accent {
+  color: #6157e8;
+}
+
+.topbar-label {
+  color: #85899b;
+  font-size: 13px;
+}
+
+.welcome {
+  padding: 68px 0 54px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #777b91;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+}
+
+.welcome h1,
+.section-heading h2 {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  letter-spacing: -1.5px;
+}
+
+.welcome h1 {
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 700;
+}
+
+.welcome-copy {
+  margin: 12px 0 0;
+  color: #777b8e;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.tasks-section {
+  flex: 1;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 7px;
+}
+
+.section-heading h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.task-count {
+  padding: 7px 11px;
+  color: #73778b;
+  background: #eceef5;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.task-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 25px 26px;
+  background: #fff;
+  border: 1px solid #e9eaf1;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgb(34 39 74 / 3%);
+}
+
+.task-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.task-checkbox {
+  flex: 0 0 19px;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  border: 1.5px solid #c9cbd7;
+  border-radius: 6px;
+}
+
+.task-content {
+  min-width: 0;
+}
+
+.task-labels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.task-id {
+  color: #8a8da0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  color: #a76b13;
+  background: #fff4df;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  background: #e8a53d;
+  border-radius: 50%;
+}
+
+.task-content h3 {
+  margin: 0;
+  color: #292c40;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.task-content p {
+  max-width: 610px;
+  margin: 7px 0 0;
+  color: #808497;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.priority {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  color: #c85e5e;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.priority span {
+  font-size: 14px;
+}
+
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 90px;
+  margin-top: 48px;
+  color: #989bad;
+  font-size: 12px;
+}
+
+.footer-mark {
+  display: inline-flex;
+  color: #8279eb;
+}
+
+.footer-mark .brand-icon {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: min(100% - 36px, 960px);
+  }
+
+  .topbar {
+    height: 72px;
+  }
+
+  .topbar-label {
+    font-size: 11px;
+  }
+
+  .welcome {
+    padding: 52px 0 42px;
+  }
+
+  .task-card {
+    flex-direction: column;
+    gap: 17px;
+    padding: 20px;
+  }
+
+  .priority {
+    margin-left: 35px;
+  }
+}
