@@ -2,19 +2,35 @@ import { useState } from "react";
 
 const statuses = ["Pendente", "Em andamento", "Concluída"];
 
-function TaskForm({ task, onSave, onCancel }) {
+function TaskForm({ task, onSave, onCancel, onDirtyChange }) {
   const isEditing = Boolean(task);
-  const [title, setTitle] = useState(task?.title ?? "");
-  const [description, setDescription] = useState(task?.description ?? "");
-  const [priority, setPriority] = useState(task?.priority ?? "Média");
-  const [status, setStatus] = useState(task?.status ?? "Pendente");
+  const initialValues = {
+    title: task?.title ?? "",
+    description: task?.description ?? "",
+    priority: task?.priority ?? "Média",
+    status: task?.status ?? "Pendente",
+  };
+  const [formValues, setFormValues] = useState(initialValues);
   const [titleError, setTitleError] = useState("");
+
+  function handleFieldChange(field, value) {
+    const nextValues = { ...formValues, [field]: value };
+    setFormValues(nextValues);
+    // Confirma somente quando há diferença em relação aos valores iniciais.
+    onDirtyChange?.(
+      Object.keys(initialValues).some(
+        (key) => nextValues[key] !== initialValues[key],
+      ),
+    );
+
+    if (field === "title" && value.trim()) setTitleError("");
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
 
     // trim() também bloqueia títulos compostos somente por espaços.
-    const trimmedTitle = title.trim();
+    const trimmedTitle = formValues.title.trim();
     if (!trimmedTitle) {
       setTitleError("Informe um título para a tarefa.");
       return;
@@ -22,9 +38,9 @@ function TaskForm({ task, onSave, onCancel }) {
 
     onSave({
       title: trimmedTitle,
-      description: description.trim(),
-      priority,
-      status,
+      description: formValues.description.trim(),
+      priority: formValues.priority,
+      status: formValues.status,
     });
   }
 
@@ -32,10 +48,13 @@ function TaskForm({ task, onSave, onCancel }) {
     <form
       className="task-form-panel"
       id="new-task-form"
+      aria-labelledby="task-form-title"
       noValidate
       onSubmit={handleSubmit}
     >
-      <h3>{isEditing ? "Editar tarefa" : "Nova tarefa"}</h3>
+      <h3 id="task-form-title">
+        {isEditing ? "Editar tarefa" : "Nova tarefa"}
+      </h3>
 
       <div className="task-form-grid">
         <div className="form-field form-field--full">
@@ -47,16 +66,14 @@ function TaskForm({ task, onSave, onCancel }) {
             id="task-title"
             name="title"
             type="text"
-            value={title}
+            value={formValues.title}
             required
             aria-required="true"
             aria-invalid={Boolean(titleError)}
             aria-describedby={titleError ? "task-title-error" : undefined}
-            onChange={(event) => {
-              const nextTitle = event.target.value;
-              setTitle(nextTitle);
-              if (nextTitle.trim()) setTitleError("");
-            }}
+            onChange={(event) =>
+              handleFieldChange("title", event.target.value)
+            }
           />
           {titleError && (
             <p className="form-error" id="task-title-error" role="alert">
@@ -71,8 +88,10 @@ function TaskForm({ task, onSave, onCancel }) {
             id="task-description"
             name="description"
             rows="3"
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
+            value={formValues.description}
+            onChange={(event) =>
+              handleFieldChange("description", event.target.value)
+            }
           />
         </div>
 
@@ -83,8 +102,10 @@ function TaskForm({ task, onSave, onCancel }) {
           <select
             id="task-priority"
             name="priority"
-            value={priority}
-            onChange={(event) => setPriority(event.target.value)}
+            value={formValues.priority}
+            onChange={(event) =>
+              handleFieldChange("priority", event.target.value)
+            }
           >
             <option value="Alta">Alta</option>
             <option value="Média">Média</option>
@@ -104,8 +125,10 @@ function TaskForm({ task, onSave, onCancel }) {
             <select
               id="task-status"
               name="status"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
+              value={formValues.status}
+              onChange={(event) =>
+                handleFieldChange("status", event.target.value)
+              }
             >
               {statuses.map((taskStatus) => (
                 <option key={taskStatus} value={taskStatus}>

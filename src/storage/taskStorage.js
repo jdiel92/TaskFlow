@@ -1,19 +1,12 @@
+import {
+  getNextTaskNumber,
+  getTaskNumber,
+} from "../utils/taskUtils.js";
+
 const STORAGE_KEY = "taskflow.tasks.v1";
 const STORAGE_VERSION = 1;
 const validPriorities = new Set(["Alta", "Média", "Baixa"]);
 const validStatuses = new Set(["Pendente", "Em andamento", "Concluída"]);
-
-export function getTaskNumber(task) {
-  return Number(task.id.split("-")[1]);
-}
-
-export function getNextTaskNumber(tasks) {
-  const highestNumber = tasks.reduce(
-    (highest, task) => Math.max(highest, getTaskNumber(task)),
-    0,
-  );
-  return highestNumber + 1;
-}
 
 function isValidTask(task) {
   return (

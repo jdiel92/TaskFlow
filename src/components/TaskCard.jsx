@@ -61,6 +61,7 @@ function TaskCard({
           <button
             className="task-action-button"
             type="button"
+            aria-label={`Editar tarefa ${id}`}
             disabled={isEditing}
             onClick={() => onEdit(id)}
           >
@@ -69,6 +70,7 @@ function TaskCard({
           <button
             className="task-action-button task-action-button--danger"
             type="button"
+            aria-label={`Excluir tarefa ${id}`}
             onClick={() => onDelete(id)}
           >
             Excluir

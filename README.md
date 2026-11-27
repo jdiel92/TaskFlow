@@ -21,12 +21,13 @@ O Vite exibirá no terminal o endereço local para abrir no navegador.
 - `npm run dev` — inicia o servidor de desenvolvimento.
 - `npm run build` — gera a versão de produção em `dist`.
 - `npm run preview` — pré-visualiza localmente a versão de produção.
+- `npm test` — executa os testes automatizados com o runner nativo do Node.js.
 
 ## Estrutura
 
 ```text
 src/
-  App.jsx       # Estado e operações da lista de tarefas
+  App.jsx       # Composição da interface
   components/
     BrandIcon.jsx
     Footer.jsx
@@ -35,10 +36,20 @@ src/
     TaskIndicators.jsx
     TaskCard.jsx
     TaskForm.jsx
+  data/
+    initialTasks.js
+  hooks/
+    useTaskFilters.js
+    useTasks.js
   storage/
     taskStorage.js
+  utils/
+    taskUtils.js
   main.jsx      # Inicialização do React
   styles.css    # Estilos globais e responsivos
+tests/
+  taskStorage.test.js
+  taskUtils.test.js
 index.html      # Documento HTML de entrada
 vite.config.js  # Configuração do Vite
 ```
@@ -52,5 +63,6 @@ vite.config.js  # Configuração do Vite
 - Pesquisar por título ou ID, combinar filtros e ordenar resultados.
 - Acompanhar indicadores de tarefas por status.
 - Persistir tarefas no LocalStorage e restaurá-las ao reabrir a aplicação.
+- Pesquisar sem diferenciar maiúsculas/minúsculas ou acentos.
 
 Quando os dados do LocalStorage estiverem corrompidos, o app preserva o conteúdo existente, mostra um aviso e usa os dados iniciais somente na sessão atual.
