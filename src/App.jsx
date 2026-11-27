@@ -1,9 +1,11 @@
+import { useRef, useState } from "react";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
+import TaskForm from "./components/TaskForm.jsx";
 import TaskCard from "./components/TaskCard.jsx";
 
-// Dados estáticos desta etapa; cadastro, edição e persistência ficam para depois.
-const tasks = [
+// Sem persistência, a lista volta a estes dados iniciais ao recarregar a página.
+const initialTasks = [
   {
     id: "TF-001",
     title: "Inicialização e configuração do projeto TaskFlow",
@@ -31,6 +33,26 @@ const tasks = [
 ];
 
 function App() {
+  const [tasks, setTasks] = useState(initialTasks);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const nextTaskNumber = useRef(
+    initialTasks.reduce((highestNumber, task) => {
+      const taskNumber = Number(task.id.split("-")[1]);
+      return Number.isInteger(taskNumber)
+        ? Math.max(highestNumber, taskNumber)
+        : highestNumber;
+    }, 0) + 1,
+  );
+
+  function handleCreateTask(taskDetails) {
+    const id = `TF-${String(nextTaskNumber.current).padStart(3, "0")}`;
+    nextTaskNumber.current += 1;
+
+    // O novo array preserva a imutabilidade do estado React.
+    setTasks((currentTasks) => [...currentTasks, { id, ...taskDetails }]);
+    setIsFormOpen(false);
+  }
+
   return (
     <main className="app-shell">
       <Header />
@@ -49,10 +71,28 @@ function App() {
             <p className="eyebrow">SEU DIA, COM MAIS FOCO</p>
             <h2 id="tasks-title">Tarefas</h2>
           </div>
-          <span className="task-count">
-            {tasks.length} {tasks.length === 1 ? "tarefa" : "tarefas"}
-          </span>
+          <div className="task-actions">
+            <span className="task-count">
+              {tasks.length} {tasks.length === 1 ? "tarefa" : "tarefas"}
+            </span>
+            <button
+              className="add-task-button"
+              type="button"
+              aria-expanded={isFormOpen}
+              aria-controls={isFormOpen ? "new-task-form" : undefined}
+              onClick={() => setIsFormOpen(true)}
+            >
+              + Nova tarefa
+            </button>
+          </div>
         </div>
+
+        {isFormOpen && (
+          <TaskForm
+            onCancel={() => setIsFormOpen(false)}
+            onCreate={handleCreateTask}
+          />
+        )}
 
         <div className="task-list">
           {/* O ID mantém cada cartão associado à tarefa correta durante a renderização. */}
