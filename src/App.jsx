@@ -44,6 +44,24 @@ function App() {
     }, 0) + 1,
   );
 
+  // Pede confirmação antes de abandonar um formulário com alterações pendentes.
+  function handleOpenTaskForm(nextForm) {
+    const isSameForm =
+      activeTaskForm?.mode === nextForm.mode &&
+      (nextForm.mode === "create" ||
+        activeTaskForm.taskId === nextForm.taskId);
+
+    if (
+      activeTaskForm &&
+      !isSameForm &&
+      !window.confirm("Descartar as alterações não salvas do formulário atual?")
+    ) {
+      return;
+    }
+
+    setActiveTaskForm(nextForm);
+  }
+
   function handleSaveTask(taskDetails) {
     if (activeTaskForm?.mode === "edit") {
       const { taskId } = activeTaskForm;
@@ -137,7 +155,7 @@ function App() {
               type="button"
               aria-expanded={Boolean(activeTaskForm)}
               aria-controls={activeTaskForm ? "new-task-form" : undefined}
-              onClick={() => setActiveTaskForm({ mode: "create" })}
+              onClick={() => handleOpenTaskForm({ mode: "create" })}
             >
               + Nova tarefa
             </button>
@@ -163,10 +181,14 @@ function App() {
               <TaskCard
                 key={task.id}
                 task={task}
+                isEditing={
+                  activeTaskForm?.mode === "edit" &&
+                  activeTaskForm.taskId === task.id
+                }
                 onToggleComplete={handleToggleComplete}
                 onStatusChange={handleStatusChange}
                 onEdit={(taskId) =>
-                  setActiveTaskForm({ mode: "edit", taskId })
+                  handleOpenTaskForm({ mode: "edit", taskId })
                 }
                 onDelete={handleDeleteTask}
               />

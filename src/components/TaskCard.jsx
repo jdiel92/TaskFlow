@@ -6,6 +6,7 @@ const prioritySymbols = {
 
 function TaskCard({
   task,
+  isEditing,
   onToggleComplete,
   onStatusChange,
   onEdit,
@@ -20,6 +21,7 @@ function TaskCard({
           className="task-checkbox"
           type="checkbox"
           checked={status === "Concluída"}
+          disabled={isEditing}
           aria-label={
             status === "Concluída"
               ? `Reabrir tarefa ${id}`
@@ -48,6 +50,7 @@ function TaskCard({
           <select
             className="task-status-select"
             value={status}
+            disabled={isEditing}
             aria-label={`Alterar status de ${title}`}
             onChange={(event) => onStatusChange(id, event.target.value)}
           >
@@ -58,6 +61,7 @@ function TaskCard({
           <button
             className="task-action-button"
             type="button"
+            disabled={isEditing}
             onClick={() => onEdit(id)}
           >
             Editar

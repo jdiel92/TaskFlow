@@ -405,6 +405,13 @@ select:focus-visible {
   background: #fff3f3;
 }
 
+.task-checkbox:disabled,
+.task-status-select:disabled,
+.task-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .task-content {
   min-width: 0;
 }
