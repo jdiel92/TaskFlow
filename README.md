@@ -2,7 +2,7 @@
 
 Aplicação responsiva para organizar tarefas, acompanhar prioridades e visualizar o progresso do dia.
 
-[English version](README.en.md) · [Repositório no GitHub](https://github.com/jdiel92/TaskFlow)
+[English version](README.en.md) · [Repositório no GitHub](https://github.com/jdiel92/TaskFlow) · [Aplicação publicada](https://task-flow-xi-ecru.vercel.app)
 
 ## Funcionalidades
 

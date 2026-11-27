@@ -2,7 +2,7 @@
 
 A responsive task-management app to organize work, track priorities, and see daily progress.
 
-[Versão em português](README.md) · [GitHub repository](https://github.com/jdiel92/TaskFlow)
+[Versão em português](README.md) · [GitHub repository](https://github.com/jdiel92/TaskFlow) · [Live application](https://task-flow-xi-ecru.vercel.app)
 
 ## Features
 
