@@ -1,12 +1,18 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import TaskFilters from "./components/TaskFilters.jsx";
 import TaskForm from "./components/TaskForm.jsx";
 import TaskIndicators from "./components/TaskIndicators.jsx";
 import TaskCard from "./components/TaskCard.jsx";
+import {
+  getNextTaskNumber,
+  getTaskNumber,
+  loadTaskState,
+  saveTaskState,
+} from "./storage/taskStorage.js";
 
-// Sem persistência, a lista volta a estes dados iniciais ao recarregar a página.
+// Usadas apenas quando ainda não há dados salvos ou eles não podem ser lidos.
 const initialTasks = [
   {
     id: "TF-001",
@@ -36,25 +42,31 @@ const initialTasks = [
 
 const priorityOrder = { Alta: 0, Média: 1, Baixa: 2 };
 
-function getTaskNumber(task) {
-  return Number(task.id.split("-")[1]);
-}
-
 function App() {
-  const [tasks, setTasks] = useState(initialTasks);
+  const [storageLoad] = useState(loadTaskState);
+  const [tasks, setTasks] = useState(
+    () => storageLoad.tasks ?? initialTasks,
+  );
+  const [storageNotice, setStorageNotice] = useState(storageLoad.notice);
   const [activeTaskForm, setActiveTaskForm] = useState(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [priorityFilter, setPriorityFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("newest");
   const nextTaskNumber = useRef(
-    initialTasks.reduce((highestNumber, task) => {
-      const taskNumber = Number(task.id.split("-")[1]);
-      return Number.isInteger(taskNumber)
-        ? Math.max(highestNumber, taskNumber)
-        : highestNumber;
-    }, 0) + 1,
+    storageLoad.nextTaskNumber ?? getNextTaskNumber(initialTasks),
   );
+
+  useEffect(() => {
+    if (!storageLoad.canPersist) return;
+
+    const error = saveTaskState(tasks, nextTaskNumber.current);
+    setStorageNotice(
+      error
+        ? "Não foi possível salvar no armazenamento do navegador. As alterações ficarão apenas nesta sessão."
+        : null,
+    );
+  }, [tasks, storageLoad.canPersist]);
 
   // Pede confirmação antes de abandonar um formulário com alterações pendentes.
   function handleOpenTaskForm(nextForm) {
@@ -195,6 +207,11 @@ function App() {
   return (
     <main className="app-shell">
       <Header />
+      {storageNotice && (
+        <p className="storage-notice" role="alert">
+          {storageNotice}
+        </p>
+      )}
 
       <section className="welcome" aria-labelledby="page-title">
         <p className="eyebrow">VISÃO GERAL</p>

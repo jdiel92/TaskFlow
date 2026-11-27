@@ -35,6 +35,8 @@ src/
     TaskIndicators.jsx
     TaskCard.jsx
     TaskForm.jsx
+  storage/
+    taskStorage.js
   main.jsx      # Inicialização do React
   styles.css    # Estilos globais e responsivos
 index.html      # Documento HTML de entrada
@@ -49,5 +51,6 @@ vite.config.js  # Configuração do Vite
 - Atualizar a lista e o contador em tempo real.
 - Pesquisar por título ou ID, combinar filtros e ordenar resultados.
 - Acompanhar indicadores de tarefas por status.
+- Persistir tarefas no LocalStorage e restaurá-las ao reabrir a aplicação.
 
-As tarefas permanecem apenas em memória e voltam aos dados iniciais ao recarregar a página. A persistência no LocalStorage será implementada em uma etapa futura.
+Quando os dados do LocalStorage estiverem corrompidos, o app preserva o conteúdo existente, mostra um aviso e usa os dados iniciais somente na sessão atual.
