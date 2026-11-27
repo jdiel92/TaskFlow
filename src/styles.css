@@ -150,6 +150,11 @@ a {
   box-shadow: 0 5px 20px rgb(34 39 74 / 3%);
 }
 
+.task-list {
+  display: grid;
+  gap: 14px;
+}
+
 .task-main {
   display: flex;
   align-items: flex-start;
@@ -157,12 +162,30 @@ a {
 }
 
 .task-checkbox {
+  position: relative;
   flex: 0 0 19px;
   width: 19px;
   height: 19px;
   margin-top: 2px;
   border: 1.5px solid #c9cbd7;
   border-radius: 6px;
+}
+
+.task-checkbox--completed {
+  background: #43835e;
+  border-color: #43835e;
+}
+
+.task-checkbox--completed::after {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 8px;
+  height: 4px;
+  border-bottom: 1.5px solid #fff;
+  border-left: 1.5px solid #fff;
+  content: "";
+  transform: rotate(-45deg);
 }
 
 .task-content {
@@ -189,17 +212,30 @@ a {
   align-items: center;
   gap: 6px;
   padding: 5px 9px;
-  color: #a76b13;
-  background: #fff4df;
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
 }
 
+.status[data-status="Em andamento"] {
+  color: #a76b13;
+  background: #fff4df;
+}
+
+.status[data-status="Pendente"] {
+  color: #6f7487;
+  background: #eef0f6;
+}
+
+.status[data-status="Concluída"] {
+  color: #43835e;
+  background: #e8f5ed;
+}
+
 .status-dot {
   width: 6px;
   height: 6px;
-  background: #e8a53d;
+  background: currentColor;
   border-radius: 50%;
 }
 
@@ -226,10 +262,21 @@ a {
   align-items: center;
   gap: 5px;
   margin-top: 3px;
-  color: #c85e5e;
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.priority[data-priority="Alta"] {
+  color: #c85e5e;
+}
+
+.priority[data-priority="Média"] {
+  color: #a76b13;
+}
+
+.priority[data-priority="Baixa"] {
+  color: #43835e;
 }
 
 .priority span {

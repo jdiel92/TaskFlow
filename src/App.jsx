@@ -1,40 +1,39 @@
-function CheckmarkIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="brand-icon"
-    >
-      <path
-        d="m5 12.5 4.5 4L19 7"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+import Footer from "./components/Footer.jsx";
+import Header from "./components/Header.jsx";
+import TaskCard from "./components/TaskCard.jsx";
+
+// Dados estáticos desta etapa; cadastro, edição e persistência ficam para depois.
+const tasks = [
+  {
+    id: "TF-001",
+    title: "Inicialização e configuração do projeto TaskFlow",
+    description:
+      "Preparar o ambiente de desenvolvimento e estabelecer a estrutura inicial da aplicação antes de implementar as funcionalidades.",
+    priority: "Alta",
+    status: "Concluída",
+  },
+  {
+    id: "TF-002",
+    title: "Componentização e renderização dinâmica",
+    description:
+      "Criar componentes reutilizáveis e organizar os dados das tarefas para renderizá-las dinamicamente com React.",
+    priority: "Média",
+    status: "Em andamento",
+  },
+  {
+    id: "TF-003",
+    title: "Adicionar persistência local de tarefas",
+    description:
+      "Planejar o armazenamento das tarefas no navegador para manter os dados disponíveis entre sessões.",
+    priority: "Baixa",
+    status: "Pendente",
+  },
+];
 
 function App() {
   return (
     <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="TaskFlow, página inicial">
-          <span className="brand-mark">
-            <CheckmarkIcon />
-          </span>
-          <span>Task<span className="brand-accent">Flow</span></span>
-        </a>
-        <span className="topbar-label">Seu espaço de produtividade</span>
-      </header>
+      <Header />
 
       <section className="welcome" aria-labelledby="page-title">
         <p className="eyebrow">VISÃO GERAL</p>
@@ -50,37 +49,20 @@ function App() {
             <p className="eyebrow">SEU DIA, COM MAIS FOCO</p>
             <h2 id="tasks-title">Tarefas</h2>
           </div>
-          <span className="task-count">1 tarefa</span>
+          <span className="task-count">
+            {tasks.length} {tasks.length === 1 ? "tarefa" : "tarefas"}
+          </span>
         </div>
 
-        <article className="task-card">
-          <div className="task-main">
-            <span className="task-checkbox" aria-hidden="true" />
-            <div className="task-content">
-              <div className="task-labels">
-                <span className="task-id">TF-001</span>
-                <span className="status">
-                  <span className="status-dot" />
-                  Em andamento
-                </span>
-              </div>
-              <h3>Inicialização e configuração do projeto TaskFlow</h3>
-              <p>
-                Preparar o ambiente de desenvolvimento e estabelecer a estrutura
-                inicial da aplicação antes de implementar as funcionalidades.
-              </p>
-            </div>
-          </div>
-          <span className="priority">
-            <span aria-hidden="true">↑</span> Prioridade alta
-          </span>
-        </article>
+        <div className="task-list">
+          {/* O ID mantém cada cartão associado à tarefa correta durante a renderização. */}
+          {tasks.map((task) => (
+            <TaskCard key={task.id} task={task} />
+          ))}
+        </div>
       </section>
 
-      <footer className="page-footer">
-        <span className="footer-mark"><CheckmarkIcon /></span>
-        <span>Feito para ajudar você a seguir em frente.</span>
-      </footer>
+      <Footer />
     </main>
   );
 }
