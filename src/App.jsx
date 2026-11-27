@@ -2,7 +2,7 @@ import { useState } from "react";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
 import TaskFilters from "./components/TaskFilters.jsx";
-import TaskForm from "./components/TaskForm.jsx";
+import TaskForm, { TASK_FORM_ID } from "./components/TaskForm.jsx";
 import TaskIndicators from "./components/TaskIndicators.jsx";
 import TaskCard from "./components/TaskCard.jsx";
 import useTaskFilters from "./hooks/useTaskFilters.js";
@@ -21,6 +21,7 @@ function App() {
   const taskFilters = useTaskFilters(tasks);
   const [activeTaskForm, setActiveTaskForm] = useState(null);
   const [isTaskFormDirty, setIsTaskFormDirty] = useState(false);
+  const isCreateFormOpen = activeTaskForm?.mode === "create";
 
   function handleOpenTaskForm(nextForm) {
     const isSameForm =
@@ -41,9 +42,21 @@ function App() {
     setActiveTaskForm(nextForm);
   }
 
-  function handleCancelTaskForm() {
+  // Fecha após operações concluídas sem pedir descarte de alterações.
+  function closeTaskForm() {
     setIsTaskFormDirty(false);
     setActiveTaskForm(null);
+  }
+
+  function handleCancelTaskForm() {
+    if (
+      isTaskFormDirty &&
+      !window.confirm("Descartar as alterações não salvas do formulário atual?")
+    ) {
+      return;
+    }
+
+    closeTaskForm();
   }
 
   function handleSaveTask(taskDetails) {
@@ -53,7 +66,7 @@ function App() {
       addTask(taskDetails);
     }
 
-    handleCancelTaskForm();
+    closeTaskForm();
   }
 
   function handleDeleteTask(taskId) {
@@ -71,7 +84,7 @@ function App() {
       activeTaskForm?.mode === "edit" &&
       activeTaskForm.taskId === taskId
     ) {
-      handleCancelTaskForm();
+      closeTaskForm();
     }
   }
 
@@ -110,8 +123,8 @@ function App() {
             <button
               className="add-task-button"
               type="button"
-              aria-expanded={Boolean(activeTaskForm)}
-              aria-controls={activeTaskForm ? "new-task-form" : undefined}
+              aria-expanded={isCreateFormOpen}
+              aria-controls={isCreateFormOpen ? TASK_FORM_ID : undefined}
               onClick={() => handleOpenTaskForm({ mode: "create" })}
             >
               + Nova tarefa

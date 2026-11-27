@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 const statuses = ["Pendente", "Em andamento", "Concluída"];
+export const TASK_FORM_ID = "task-form";
 
 function TaskForm({ task, onSave, onCancel, onDirtyChange }) {
   const isEditing = Boolean(task);
@@ -47,7 +48,7 @@ function TaskForm({ task, onSave, onCancel, onDirtyChange }) {
   return (
     <form
       className="task-form-panel"
-      id="new-task-form"
+      id={TASK_FORM_ID}
       aria-labelledby="task-form-title"
       noValidate
       onSubmit={handleSubmit}
