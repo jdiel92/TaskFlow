@@ -34,7 +34,7 @@ const initialTasks = [
 
 function App() {
   const [tasks, setTasks] = useState(initialTasks);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [activeTaskForm, setActiveTaskForm] = useState(null);
   const nextTaskNumber = useRef(
     initialTasks.reduce((highestNumber, task) => {
       const taskNumber = Number(task.id.split("-")[1]);
@@ -44,14 +44,71 @@ function App() {
     }, 0) + 1,
   );
 
-  function handleCreateTask(taskDetails) {
-    const id = `TF-${String(nextTaskNumber.current).padStart(3, "0")}`;
-    nextTaskNumber.current += 1;
+  function handleSaveTask(taskDetails) {
+    if (activeTaskForm?.mode === "edit") {
+      const { taskId } = activeTaskForm;
+      setTasks((currentTasks) =>
+        currentTasks.map((task) =>
+          task.id === taskId ? { ...task, ...taskDetails } : task,
+        ),
+      );
+    } else {
+      const id = `TF-${String(nextTaskNumber.current).padStart(3, "0")}`;
+      nextTaskNumber.current += 1;
 
-    // O novo array preserva a imutabilidade do estado React.
-    setTasks((currentTasks) => [...currentTasks, { id, ...taskDetails }]);
-    setIsFormOpen(false);
+      setTasks((currentTasks) => [...currentTasks, { id, ...taskDetails }]);
+    }
+
+    setActiveTaskForm(null);
   }
+
+  function handleToggleComplete(taskId) {
+    // map() mantém o array e os objetos inalterados fora da tarefa selecionada.
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === taskId
+          ? {
+              ...task,
+              status: task.status === "Concluída" ? "Pendente" : "Concluída",
+            }
+          : task,
+      ),
+    );
+  }
+
+  function handleStatusChange(taskId, status) {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === taskId ? { ...task, status } : task,
+      ),
+    );
+  }
+
+  function handleDeleteTask(taskId) {
+    const taskToDelete = tasks.find((task) => task.id === taskId);
+    if (!taskToDelete) return;
+
+    const confirmed = window.confirm(
+      `Excluir a tarefa "${taskToDelete.title}"?`,
+    );
+    if (!confirmed) return;
+
+    setTasks((currentTasks) =>
+      currentTasks.filter((task) => task.id !== taskId),
+    );
+
+    if (
+      activeTaskForm?.mode === "edit" &&
+      activeTaskForm.taskId === taskId
+    ) {
+      setActiveTaskForm(null);
+    }
+  }
+
+  const taskBeingEdited =
+    activeTaskForm?.mode === "edit"
+      ? tasks.find((task) => task.id === activeTaskForm.taskId)
+      : undefined;
 
   return (
     <main className="app-shell">
@@ -78,28 +135,44 @@ function App() {
             <button
               className="add-task-button"
               type="button"
-              aria-expanded={isFormOpen}
-              aria-controls={isFormOpen ? "new-task-form" : undefined}
-              onClick={() => setIsFormOpen(true)}
+              aria-expanded={Boolean(activeTaskForm)}
+              aria-controls={activeTaskForm ? "new-task-form" : undefined}
+              onClick={() => setActiveTaskForm({ mode: "create" })}
             >
               + Nova tarefa
             </button>
           </div>
         </div>
 
-        {isFormOpen && (
-          <TaskForm
-            onCancel={() => setIsFormOpen(false)}
-            onCreate={handleCreateTask}
-          />
-        )}
+        {activeTaskForm &&
+          (activeTaskForm.mode === "create" || taskBeingEdited) && (
+            <TaskForm
+              key={taskBeingEdited?.id ?? "new-task"}
+              task={taskBeingEdited}
+              onCancel={() => setActiveTaskForm(null)}
+              onSave={handleSaveTask}
+            />
+          )}
 
-        <div className="task-list">
-          {/* O ID mantém cada cartão associado à tarefa correta durante a renderização. */}
-          {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} />
-          ))}
-        </div>
+        {tasks.length === 0 ? (
+          <p className="empty-state">Nenhuma tarefa cadastrada.</p>
+        ) : (
+          <div className="task-list">
+            {/* O ID mantém cada cartão associado à tarefa correta durante a renderização. */}
+            {tasks.map((task) => (
+              <TaskCard
+                key={task.id}
+                task={task}
+                onToggleComplete={handleToggleComplete}
+                onStatusChange={handleStatusChange}
+                onEdit={(taskId) =>
+                  setActiveTaskForm({ mode: "edit", taskId })
+                }
+                onDelete={handleDeleteTask}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       <Footer />

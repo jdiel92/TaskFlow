@@ -289,6 +289,17 @@ select:focus-visible {
   margin-top: 20px;
 }
 
+.empty-state {
+  margin: 0;
+  padding: 28px 20px;
+  color: #777b8e;
+  background: #fff;
+  border: 1px dashed #d9dbe6;
+  border-radius: 14px;
+  font-size: 14px;
+  text-align: center;
+}
+
 .task-card {
   display: flex;
   align-items: flex-start;
@@ -307,6 +318,8 @@ select:focus-visible {
 }
 
 .task-main {
+  min-width: 0;
+  flex: 1;
   display: flex;
   align-items: flex-start;
   gap: 16px;
@@ -318,16 +331,20 @@ select:focus-visible {
   width: 19px;
   height: 19px;
   margin-top: 2px;
+  padding: 0;
+  appearance: none;
+  background: #fff;
   border: 1.5px solid #c9cbd7;
   border-radius: 6px;
+  cursor: pointer;
 }
 
-.task-checkbox--completed {
+.task-checkbox:checked {
   background: #43835e;
   border-color: #43835e;
 }
 
-.task-checkbox--completed::after {
+.task-checkbox:checked::after {
   position: absolute;
   top: 4px;
   left: 4px;
@@ -337,6 +354,55 @@ select:focus-visible {
   border-left: 1.5px solid #fff;
   content: "";
   transform: rotate(-45deg);
+}
+
+.task-card-side {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.task-card-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.task-status-select,
+.task-action-button {
+  min-height: 34px;
+  padding: 6px 9px;
+  color: #606478;
+  background: #fff;
+  border: 1px solid #e1e3ec;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 11px;
+}
+
+.task-status-select {
+  max-width: 160px;
+}
+
+.task-action-button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.task-action-button:hover {
+  background: #f6f7fb;
+}
+
+.task-action-button--danger {
+  color: #b94d4d;
+}
+
+.task-action-button--danger:hover {
+  background: #fff3f3;
 }
 
 .task-content {
@@ -504,7 +570,19 @@ select:focus-visible {
     padding: 20px;
   }
 
-  .priority {
+  .task-card-side {
+    width: calc(100% - 35px);
+    align-items: flex-start;
     margin-left: 35px;
+  }
+
+  .task-card-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .task-status-select {
+    flex: 1;
+    min-width: 0;
   }
 }

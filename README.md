@@ -26,13 +26,24 @@ O Vite exibirá no terminal o endereço local para abrir no navegador.
 
 ```text
 src/
-  App.jsx       # Tela inicial
+  App.jsx       # Estado e operações da lista de tarefas
+  components/
+    BrandIcon.jsx
+    Footer.jsx
+    Header.jsx
+    TaskCard.jsx
+    TaskForm.jsx
   main.jsx      # Inicialização do React
   styles.css    # Estilos globais e responsivos
 index.html      # Documento HTML de entrada
 vite.config.js  # Configuração do Vite
 ```
 
-## Estado inicial
+## Funcionalidades
 
-A tela apresenta a tarefa TF-001 como referência visual. O cadastro, a edição, a conclusão, a exclusão de tarefas e a persistência no LocalStorage serão implementados nas próximas etapas.
+- Cadastrar tarefas com título, descrição e prioridade.
+- Editar tarefas, alterar o status, concluir ou reabrir.
+- Excluir tarefas após confirmação.
+- Atualizar a lista e o contador em tempo real.
+
+As tarefas permanecem apenas em memória e voltam aos dados iniciais ao recarregar a página. A persistência no LocalStorage será implementada em uma etapa futura.

@@ -1,9 +1,13 @@
 import { useState } from "react";
 
-function TaskForm({ onCreate, onCancel }) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [priority, setPriority] = useState("Média");
+const statuses = ["Pendente", "Em andamento", "Concluída"];
+
+function TaskForm({ task, onSave, onCancel }) {
+  const isEditing = Boolean(task);
+  const [title, setTitle] = useState(task?.title ?? "");
+  const [description, setDescription] = useState(task?.description ?? "");
+  const [priority, setPriority] = useState(task?.priority ?? "Média");
+  const [status, setStatus] = useState(task?.status ?? "Pendente");
   const [titleError, setTitleError] = useState("");
 
   function handleSubmit(event) {
@@ -16,11 +20,11 @@ function TaskForm({ onCreate, onCancel }) {
       return;
     }
 
-    onCreate({
+    onSave({
       title: trimmedTitle,
       description: description.trim(),
       priority,
-      status: "Pendente",
+      status,
     });
   }
 
@@ -31,7 +35,7 @@ function TaskForm({ onCreate, onCancel }) {
       noValidate
       onSubmit={handleSubmit}
     >
-      <h3>Nova tarefa</h3>
+      <h3>{isEditing ? "Editar tarefa" : "Nova tarefa"}</h3>
 
       <div className="task-form-grid">
         <div className="form-field form-field--full">
@@ -89,20 +93,45 @@ function TaskForm({ onCreate, onCancel }) {
         </div>
 
         <div className="form-field">
-          <span className="form-label">Status inicial</span>
-          <span className="initial-status">
-            <span className="status-dot" />
-            Pendente
-          </span>
+          {isEditing ? (
+            <label className="form-label" htmlFor="task-status">
+              Status
+            </label>
+          ) : (
+            <span className="form-label">Status inicial</span>
+          )}
+          {isEditing ? (
+            <select
+              id="task-status"
+              name="status"
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+            >
+              {statuses.map((taskStatus) => (
+                <option key={taskStatus} value={taskStatus}>
+                  {taskStatus}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <span className="initial-status">
+              <span className="status-dot" />
+              Pendente
+            </span>
+          )}
         </div>
       </div>
 
       <div className="form-actions">
-        <button className="secondary-button" type="button" onClick={onCancel}>
+        <button
+          className="secondary-button"
+          type="button"
+          onClick={onCancel}
+        >
           Cancelar
         </button>
         <button className="primary-button" type="submit">
-          Criar tarefa
+          {isEditing ? "Salvar alterações" : "Criar tarefa"}
         </button>
       </div>
     </form>

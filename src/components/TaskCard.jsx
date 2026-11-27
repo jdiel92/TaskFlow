@@ -4,15 +4,28 @@ const prioritySymbols = {
   Baixa: "↓",
 };
 
-function TaskCard({ task }) {
+function TaskCard({
+  task,
+  onToggleComplete,
+  onStatusChange,
+  onEdit,
+  onDelete,
+}) {
   const { id, title, description, priority, status } = task;
 
   return (
     <article className="task-card" aria-labelledby={`task-title-${id}`}>
       <div className="task-main">
-        <span
-          className={`task-checkbox${status === "Concluída" ? " task-checkbox--completed" : ""}`}
-          aria-hidden="true"
+        <input
+          className="task-checkbox"
+          type="checkbox"
+          checked={status === "Concluída"}
+          aria-label={
+            status === "Concluída"
+              ? `Reabrir tarefa ${id}`
+              : `Concluir tarefa ${id}`
+          }
+          onChange={() => onToggleComplete(id)}
         />
         <div className="task-content">
           <div className="task-labels">
@@ -26,10 +39,38 @@ function TaskCard({ task }) {
           <p>{description}</p>
         </div>
       </div>
-      <span className="priority" data-priority={priority}>
-        <span aria-hidden="true">{prioritySymbols[priority]}</span>
-        Prioridade {priority.toLowerCase()}
-      </span>
+      <div className="task-card-side">
+        <span className="priority" data-priority={priority}>
+          <span aria-hidden="true">{prioritySymbols[priority]}</span>
+          Prioridade {priority.toLowerCase()}
+        </span>
+        <div className="task-card-controls">
+          <select
+            className="task-status-select"
+            value={status}
+            aria-label={`Alterar status de ${title}`}
+            onChange={(event) => onStatusChange(id, event.target.value)}
+          >
+            <option value="Pendente">Pendente</option>
+            <option value="Em andamento">Em andamento</option>
+            <option value="Concluída">Concluída</option>
+          </select>
+          <button
+            className="task-action-button"
+            type="button"
+            onClick={() => onEdit(id)}
+          >
+            Editar
+          </button>
+          <button
+            className="task-action-button task-action-button--danger"
+            type="button"
+            onClick={() => onDelete(id)}
+          >
+            Excluir
+          </button>
+        </div>
+      </div>
     </article>
   );
 }
